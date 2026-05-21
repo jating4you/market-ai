@@ -1,0 +1,27 @@
+#!/bin/sh
+# ====================================================================
+#  MVP Spring Boot Maven Wrapper for Unix (Compact & Robust)
+# ====================================================================
+
+DIR=$(dirname "$0")
+WRAPPER_JAR="$DIR/.mvn/wrapper/maven-wrapper.jar"
+WRAPPER_DIR="$DIR/.mvn/wrapper"
+
+if [ ! -d "$WRAPPER_DIR" ]; then
+    mkdir -p "$WRAPPER_DIR"
+fi
+
+if [ ! -f "$WRAPPER_JAR" ]; then
+    echo "[INFO] maven-wrapper.jar not found, downloading..."
+    if command -v curl >/dev/null 2>&1; then
+        curl -sL -o "$WRAPPER_JAR" https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.2.0/maven-wrapper-3.2.0.jar
+    elif command -v wget >/dev/null 2>&1; then
+        wget -q -O "$WRAPPER_JAR" https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.2.0/maven-wrapper-3.2.0.jar
+    else
+        echo "[ERROR] Neither curl nor wget found! Please download the wrapper jar manually."
+        exit 1
+    fi
+    echo "[INFO] maven-wrapper.jar downloaded successfully."
+fi
+
+exec java -jar "$WRAPPER_JAR" "$@"

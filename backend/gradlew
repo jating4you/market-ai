@@ -1,0 +1,47 @@
+#!/bin/sh
+
+# Resolve links: $0 may be a link
+PRG="$0"
+while [ -h "$PRG" ] ; do
+  ls=`ls -ld "$PRG"`
+  link=`expr "$ls" : '.*-> \(.*\)$'`
+  if expr "$link" : '/.*' > /dev/null; then
+    PRG="$link"
+  else
+    PRG=`dirname "$PRG"`/"$link"
+  fi
+done
+
+SAVED="`pwd`"
+cd "`dirname \"$PRG\"`" >/dev/null
+APP_HOME=`pwd`
+cd "$SAVED" >/dev/null
+
+APP_BASE_NAME=`basename "$PRG"`
+
+# 1. Portable local JDK 21
+if [ -x "$APP_HOME/.jdks/jdk-21.0.6+7/bin/java" ] ; then
+  JAVA_EXE="$APP_HOME/.jdks/jdk-21.0.6+7/bin/java"
+fi
+
+# 2. Check JAVA_HOME
+if [ -z "$JAVA_EXE" ] && [ -n "$JAVA_HOME" ] ; then
+  if [ -x "$JAVA_HOME/bin/java" ] ; then
+    JAVA_EXE="$JAVA_HOME/bin/java"
+  fi
+fi
+
+# 3. Check PATH
+if [ -z "$JAVA_EXE" ] ; then
+  if command -v java >/dev/null 2>&1; then
+    JAVA_EXE="java"
+  fi
+fi
+
+if [ -z "$JAVA_EXE" ] ; then
+  echo "ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH." >&2
+  exit 1
+fi
+
+CLASSPATH="$APP_HOME/gradle/wrapper/gradle-wrapper.jar"
+exec "$JAVA_EXE" "-Dorg.gradle.appname=$APP_BASE_NAME" -classpath "$CLASSPATH" org.gradle.wrapper.GradleWrapperMain "$@"
